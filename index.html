@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Robust3DGSW project page for quantization-aware watermarking in 3D Gaussian Splatting.">
+  <meta name="keywords" content="Robust3DGSW, 3D Gaussian Splatting, watermarking, quantization-aware training, project page">
+  <title>Robust3DGSW | Project Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <div class="container nav-row">
+        <a class="brand" href="#top">Robust3DGSW</a>
+        <nav class="section-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-backdrop hero-backdrop-a"></div>
+        <div class="hero-backdrop hero-backdrop-b"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy reveal" data-reveal>
+            <p class="eyebrow">Project Page</p>
+            <h1>Robust3DGSW: Toward Robust Watermarking for Quantization-Aware 3D Gaussian Splatting</h1>
+            <p class="hero-summary">
+              A two-stage 3DGS watermarking pipeline that combines dual-domain mid-frequency embedding with quantization-aware decoder learning to preserve robustness and rendering quality under aggressive low-bit deployment.
+            </p>
+            <div class="spotlight hero-spotlight">
+              <p class="spotlight-title">Core idea</p>
+              <p>
+                Embed watermarks in the perceptually tolerant mid-frequency bands of both 3D Gaussian parameters and rendered images, then train dual decoders with adversarial perturbations and gradual quantization.
+              </p>
+            </div>
+            <div class="author-block">
+              <p class="author-line">Anonymous Authors</p>
+              <p class="author-note">The provided manuscript source is anonymized. Author names and affiliations can be filled in after publication.</p>
+            </div>
+            <div class="link-row">
+              <a class="project-link" data-link="arxiv" href="" rel="noopener noreferrer">arXiv</a>
+              <a class="project-link is-primary" data-link="page" href="#top">Page</a>
+              <a class="project-link" data-link="code" href="" rel="noopener noreferrer">Code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-overview" id="overview">
+        <div class="container">
+          <div class="section-heading reveal" data-reveal>
+            <p class="section-kicker">Overview</p>
+            <h2>Quantization-aware copyright protection for 3DGS</h2>
+          </div>
+
+          <div class="overview-grid">
+            <article class="abstract-card reveal" data-reveal>
+              <h3>Abstract</h3>
+              <p>
+                Although existing watermarking approaches for 3D Gaussian Splatting help protect both 3DGS models and rendered images, they degrade sharply once large models are quantized for resource-limited devices. Robust3DGSW addresses this problem with a two-stage framework. First, it embeds watermarks into the mid-frequency bands of both 3D Gaussian parameters and 2D rendered images to counter quantization-induced signal loss while preserving rendering fidelity. Second, it trains 2D and 3D decoders with multi-scale adversarial perturbations and gradual quantization so watermark extraction remains reliable even under heavy compression. Experiments on Blender, LLFF, and MipNeRF-360 show stronger robustness and better rendering quality than prior 3DGS watermarking baselines.
+              </p>
+            </article>
+
+            <article class="context-card reveal" data-reveal>
+              <h3>What this page highlights</h3>
+              <ul class="signal-list">
+                <li>Mid-frequency watermark embedding in both 3D and 2D domains</li>
+                <li>Dual decoders trained with adversarial perturbations and progressive quantization</li>
+                <li>Performance comparisons under full precision and 4-bit quantization</li>
+                <li>Robustness trends across blur, noise, rotation, and crop distortions</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="dataset-strip reveal" data-reveal>
+            <div>
+              <span class="strip-label">Datasets</span>
+              <p>Blender, LLFF, MipNeRF360</p>
+            </div>
+            <div>
+              <span class="strip-label">Baselines</span>
+              <p>GaussianMarker, 3D-GSW, StegaNeRF+3DGS, HiDDeN+3DGS</p>
+            </div>
+            <div>
+              <span class="strip-label">Metrics</span>
+              <p>Bit Accuracy, PSNR, SSIM, LPIPS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-method" id="method">
+        <div class="container">
+          <div class="section-heading reveal" data-reveal>
+            <p class="section-kicker">Method</p>
+            <h2>Dual-domain embedding with decoder learning under gradual quantization</h2>
+          </div>
+
+          <div class="feature-layout">
+            <figure class="feature-figure reveal" data-reveal>
+              <img src="./assets/images/method-overview.png" alt="Workflow of Robust3DGSW">
+              <figcaption>
+                Workflow of Robust3DGSW: 3D DCT embedding on Gaussian positions, 2D FFT embedding on rendered images, and quantization-aware decoder learning with adversarial perturbations.
+              </figcaption>
+            </figure>
+
+            <div class="feature-stack">
+              <article class="feature-card reveal" data-reveal>
+                <span class="feature-index">01</span>
+                <h3>Watermark robustness enhancement</h3>
+                <p>
+                  The method applies 1D DCT to Gaussian coordinates and embeds watermark signals into mid-frequency coefficients, where the signal is less sensitive to low-bit quantization than high-frequency alternatives.
+                </p>
+              </article>
+
+              <article class="feature-card reveal" data-reveal>
+                <span class="feature-index">02</span>
+                <h3>Image quality enhancement</h3>
+                <p>
+                  A complementary FFT-based embedding path injects the watermark into the mid-frequency annular region of rendered images, improving resilience against image-level distortions while preserving perceptual quality.
+                </p>
+              </article>
+
+              <article class="feature-card reveal" data-reveal>
+                <span class="feature-index">03</span>
+                <h3>Quantization-aware decoder learning</h3>
+                <p>
+                  HiDDeN and PointNet based decoders are trained with frequency-domain perturbations, rendering-level attacks, and a gradual 8-bit to 4-bit schedule so extraction remains stable after compression.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-results" id="results">
+        <div class="container">
+          <div class="section-heading reveal" data-reveal>
+            <p class="section-kicker">Results</p>
+            <h2>Robust extraction and stronger rendering quality under low-bit constraints</h2>
+          </div>
+
+          <div class="insight-grid">
+            <article class="insight-card reveal" data-reveal>
+              <h3>Why it matters</h3>
+              <p>
+                Prior 3DGS watermarking methods degrade heavily after quantization. Robust3DGSW is designed to retain watermark survivability and visual fidelity when compressed models are dispatched to resource-constrained devices.
+              </p>
+            </article>
+            <article class="insight-card reveal" data-reveal>
+              <h3>Representative observations</h3>
+              <ul class="signal-list">
+                <li>Compared with prior methods, the gains are most pronounced in the 4-bit setting.</li>
+                <li>The reported complete setting reaches 87.51% bit accuracy at 4-bit quantization.</li>
+                <li>Rendered image quality remains stronger than the 3D-GSW trend at comparable bit widths.</li>
+                <li>Distortion robustness stays above 80% in the reported complete ablation setting.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="figure-grid">
+            <figure class="figure-card reveal" data-reveal>
+              <img src="./assets/images/comparison-32bit.png" alt="Performance comparison without quantization">
+              <figcaption>
+                Performance comparison without quantization across Blender, LLFF, and MipNeRF360.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card reveal" data-reveal>
+              <img src="./assets/images/comparison-4bit.png" alt="Performance comparison under 4-bit quantization">
+              <figcaption>
+                Performance comparison under 4-bit quantization. The margin over prior methods becomes more evident in the compressed regime.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card reveal" data-reveal>
+              <img src="./assets/images/robustness-4bit.png" alt="Robustness against distortions under 4-bit quantization">
+              <figcaption>
+                Robustness against Gaussian noise, blur, rotation, and crop distortions when all methods are quantized to 4-bit.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card figure-card-wide reveal" data-reveal>
+              <img src="./assets/images/robust3dgsw-combined.png" alt="Quantization trends for Robust3DGSW">
+              <figcaption>
+                Trends in watermark accuracy, training time, storage, and rendered image quality as quantization becomes more aggressive.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-shell reveal" data-reveal>
+            <div class="table-header">
+              <div>
+                <p class="section-kicker">Ablation Snapshot</p>
+                <h3>Key components of Robust3DGSW</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Variant</th>
+                    <th>No Quant</th>
+                    <th>8-bit</th>
+                    <th>4-bit</th>
+                    <th>Noise</th>
+                    <th>Blur</th>
+                    <th>Rotation</th>
+                    <th>Crop</th>
+                    <th>Storage</th>
+                    <th>PSNR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>w/o Watermark Robustness Enhancement</td>
+                    <td>95.71</td>
+                    <td>87.15</td>
+                    <td>72.57</td>
+                    <td>69.71</td>
+                    <td>65.76</td>
+                    <td>70.49</td>
+                    <td>67.68</td>
+                    <td>89.45 MB</td>
+                    <td>14.26 dB</td>
+                  </tr>
+                  <tr>
+                    <td>w/o Image Quality Enhancement</td>
+                    <td>94.23</td>
+                    <td>86.47</td>
+                    <td>78.56</td>
+                    <td>73.44</td>
+                    <td>71.29</td>
+                    <td>73.59</td>
+                    <td>75.35</td>
+                    <td>87.61 MB</td>
+                    <td>18.68 dB</td>
+                  </tr>
+                  <tr>
+                    <td>w/o Multi-Scale Adversarial Perturbation</td>
+                    <td>87.71</td>
+                    <td>80.38</td>
+                    <td>71.57</td>
+                    <td>70.17</td>
+                    <td>67.26</td>
+                    <td>64.93</td>
+                    <td>65.78</td>
+                    <td>84.99 MB</td>
+                    <td>19.83 dB</td>
+                  </tr>
+                  <tr>
+                    <td>w/o Gradual Quantization Training</td>
+                    <td>97.56</td>
+                    <td>80.10</td>
+                    <td>67.42</td>
+                    <td>65.48</td>
+                    <td>64.59</td>
+                    <td>62.36</td>
+                    <td>61.47</td>
+                    <td>82.47 MB</td>
+                    <td>18.67 dB</td>
+                  </tr>
+                  <tr>
+                    <td>w/o Decoder Training</td>
+                    <td>63.44</td>
+                    <td>57.17</td>
+                    <td>51.78</td>
+                    <td>51.26</td>
+                    <td>46.59</td>
+                    <td>47.65</td>
+                    <td>50.13</td>
+                    <td>83.97 MB</td>
+                    <td>19.36 dB</td>
+                  </tr>
+                  <tr class="table-highlight">
+                    <td>Complete</td>
+                    <td>99.78</td>
+                    <td>89.58</td>
+                    <td>87.51</td>
+                    <td>88.79</td>
+                    <td>82.52</td>
+                    <td>81.36</td>
+                    <td>82.79</td>
+                    <td>83.49 MB</td>
+                    <td>20.46 dB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-citation" id="citation">
+        <div class="container citation-grid">
+          <div class="section-heading reveal" data-reveal>
+            <p class="section-kicker">Citation</p>
+            <h2>BibTeX placeholder ready for publication update</h2>
+          </div>
+          <div class="citation-card reveal" data-reveal>
+            <div class="citation-actions">
+              <button type="button" class="copy-button" id="copy-bibtex">Copy BibTeX</button>
+              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+            </div>
+            <pre><code id="bibtex-entry">@misc{robust3dgsw2026,
+  title        = {Robust3DGSW: Toward Robust Watermarking for Quantization-Aware 3D Gaussian Splatting},
+  author       = {Anonymous},
+  year         = {2026},
+  note         = {Project page. Publication links and author information will be updated after release}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
